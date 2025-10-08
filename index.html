@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Taskaroo - Daily To-Dos</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="title-group">
+      <h1 class="app-name">Taskaroo</h1>
+      <p class="tagline">Gotta get stuff done.</p>
+    </div>
+    <button id="themeToggle" class="theme-btn header-toggle">🌙</button>
+  </header>
+
+  <div class="main-layout">
+    <div class="wrap">
+      <div class="card">
+        
+        
+        <div class="input-row">
+          <input id="newTodo" class="new-todo" placeholder="What needs to happen?" />
+          <input id="todoDate" type="date" class="date-picker" />
+          <button id="addBtn" class="add">Add</button>
+        </div>
+
+        <ul id="todoList" class="todo-list"></ul>
+
+        <div id="emptyMsg" class="empty" style="display:none;">
+          Nothing on the list. Add a task to get started.
+        </div>
+
+        <footer class="footer">
+          <div class="small">Drag to reorder • Double-click to edit</div>
+          <div>
+            <button id="clearCompleted" class="btn-icon">Clear completed</button>
+            <button id="clearAll" class="btn-icon">Clear all</button>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <aside class="calendar-card">
+      <h3>Tasks by Date</h3>
+      <div id="calendar"></div>
+    </aside>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

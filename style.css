@@ -1,0 +1,288 @@
+:root {
+  --bg-dark: #0f1724;
+  --card-dark: #0b1220;
+  --text-dark: #e6eef6;
+  --muted-dark: #9aa6b2;
+  --accent-dark: #6ee7b7;
+
+  --bg-light: #f0f4f9;
+  --card-light: #ffffff;
+  --text-light: #222;
+  --muted-light: #555;
+  --accent-light: #4CAF50;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+  margin: 0;
+  transition: background 0.4s ease, color 0.4s ease;
+  padding: 30px 12px;
+}
+body[data-theme="light"] {
+  background: var(--bg-light);
+  color: var(--text-light);
+}
+
+/* --- Header --- */
+.app-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  margin-bottom: 20px;
+  text-align: center;
+  width: 100%;
+  max-width: 650px; /* Constrain header width for layout consistency */
+}
+
+.title-group {
+  text-align: center;
+}
+
+.app-name {
+  font-size: 32px;
+  margin: 0;
+  color: var(--accent-dark);
+  letter-spacing: 0.5px;
+}
+body[data-theme="light"] .app-name {
+  color: var(--accent-light);
+}
+
+.tagline {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--muted-dark);
+}
+body[data-theme="light"] .tagline {
+  color: var(--muted-light);
+}
+
+/* NEW: Theme button position moved to header for a less "tutorial floating button" feel */
+.theme-btn.header-toggle {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 22px;
+  color: var(--accent-dark);
+  transition: transform 0.2s;
+  width: auto;
+  height: auto;
+  padding: 0;
+  box-shadow: none;
+}
+.theme-btn.header-toggle:hover { transform: translateY(-50%) rotate(15deg); }
+body[data-theme="light"] .theme-btn.header-toggle { color: var(--accent-light); }
+
+
+/* --- Container --- */
+.wrap {
+  width: 100%;
+  max-width: 650px;
+}
+
+.card {
+  background: var(--card-dark);
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 6px 30px rgba(0,0,0,0.4);
+  border: 1px solid rgba(255,255,255,0.05);
+  transition: background 0.4s ease, color 0.4s ease;
+}
+body[data-theme="light"] .card {
+  background: var(--card-light);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  border: 1px solid #ddd;
+}
+
+/* --- Main UI --- */
+p.lead {
+  color: var(--muted-dark);
+  font-size: 14px;
+  margin: 10px 0 16px;
+}
+body[data-theme="light"] p.lead { color: var(--muted-light); }
+
+.input-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+input.new-todo {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: transparent;
+  color: inherit;
+  font-size: 14px;
+}
+body[data-theme="light"] input.new-todo {
+  background: #fff;
+  border: 1px solid #ccc;
+}
+
+button.add {
+  background: var(--accent-dark);
+  color: #042018;
+  border: none;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+button.add:hover { opacity: 0.9; }
+body[data-theme="light"] button.add {
+  background: var(--accent-light);
+  color: white;
+}
+
+ul.todo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+li.todo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  background: rgba(255,255,255,0.02);
+  border-radius: 6px;
+  margin-bottom: 6px;
+  transition: background 0.2s;
+}
+li.todo.dragging { opacity: 0.6; }
+body[data-theme="light"] li.todo {
+  background: #fafafa;
+  border-color: #eee;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.title.completed {
+  text-decoration: line-through;
+  color: var(--muted-dark);
+}
+body[data-theme="light"] .title.completed { color: #999; }
+
+.btn-icon {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  color: var(--muted-dark);
+}
+.btn-icon:hover { transform: scale(1.1); }
+body[data-theme="light"] .btn-icon { color: var(--muted-light); }
+.danger { color: #ff7b7b; }
+
+.empty {
+  text-align: center;
+  color: var(--muted-dark);
+  padding: 16px;
+}
+body[data-theme="light"] .empty { color: var(--muted-light); }
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: var(--muted-dark);
+  margin-top: 12px;
+}
+body[data-theme="light"] .footer { color: var(--muted-light); }
+/* --- Layout --- */
+.main-layout {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* --- Calendar Sidebar --- */
+.calendar-card {
+  background: var(--card-dark);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.4);
+  width: 280px;
+  min-height: 250px; /* Reduced min-height */
+  color: var(--text-dark);
+  transition: 0.3s ease;
+}
+body[data-theme="light"] .calendar-card {
+  background: var(--card-light);
+  color: var(--text-light);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.calendar-card h3 {
+  margin-top: 0;
+  text-align: center;
+  color: var(--accent-dark);
+}
+body[data-theme="light"] .calendar-card h3 {
+  color: var(--accent-light);
+}
+
+#calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-top: 10px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.calendar-day {
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.05);
+}
+.calendar-day.today {
+  border: 1px solid var(--accent-dark);
+}
+.calendar-day.has-task {
+  background: var(--accent-dark);
+  color: #000;
+  font-weight: bold;
+}
+body[data-theme="light"] .calendar-day.has-task {
+  background: var(--accent-light);
+  color: #fff;
+}
+
+.calendar-day.selected {
+  outline: 3px solid var(--accent-dark);
+  background: var(--accent-dark);
+  color: #fff;
+  font-weight: bold;
+}
+body[data-theme="light"] .calendar-day.selected {
+  outline: 3px solid var(--accent-light);
+  background: var(--accent-light);
+  color: #fff;
+}
